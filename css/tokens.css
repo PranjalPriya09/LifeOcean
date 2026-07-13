@@ -1,0 +1,85 @@
+/*
+  LIFE OCEAN — design tokens
+  Palette: a real ocean at dusk, not a productivity-app blue.
+  Deep Sea (near-black navy) grounds every screen; Teal Glow is the
+  "alive water" accent; Sunset Coral is used once per view, for the
+  single most important call to action or the boat itself.
+*/
+
+:root{
+  /* ---- color: sea ---- */
+  --sea-deepest:#071B2E;
+  --sea-deep:#0B2A45;
+  --sea-mid:#124C63;
+  --sea-glow:#3AAFA9;
+  --sea-foam:#DFF3F0;
+
+  /* ---- color: land & sky ---- */
+  --sand:#EDE0C6;
+  --sand-dark:#C9B183;
+  --sky-dawn:#F7E9D7;
+  --coral:#FF6F51;
+  --coral-dim:#C94E36;
+
+  /* ---- color: cinematic atmosphere (sunset / storm reference art) ---- */
+  --sun-core:#FFE9B8;
+  --sun-glow:#FFB56A;
+  --horizon-gold:#F2A65A;
+  --dusk-pink:#E4785C;
+  --dusk-violet:#5B4869;
+  --storm-slate:#3C4A5C;
+  --night-indigo:#0A1B33;
+
+  /* ---- color: signal / status ---- */
+  --status-calm:#3AAFA9;
+  --status-storm:#5A6B87;
+  --status-fog:#9FB4C7;
+  --status-danger:#E4574C;
+  --status-good:#7FD6A6;
+
+  /* ---- neutrals (on deep backgrounds) ---- */
+  --ink-100:#FDFBF6;
+  --ink-70:rgba(253,251,246,0.72);
+  --ink-45:rgba(253,251,246,0.45);
+  --ink-20:rgba(253,251,246,0.16);
+  --line-soft:rgba(253,251,246,0.12);
+
+  /* ---- glass panel ---- */
+  --panel-bg:rgba(11,42,69,0.62);
+  --panel-border:rgba(223,243,240,0.14);
+  --panel-blur:14px;
+
+  /* ---- type ---- */
+  --font-display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body:"Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+
+  --text-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --text-sm: clamp(0.85rem, 0.83rem + 0.15vw, 0.92rem);
+  --text-md: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --text-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.55rem);
+  --text-xl: clamp(1.8rem, 1.5rem + 1.2vw, 2.6rem);
+  --text-xxl: clamp(2.4rem, 1.9rem + 2.4vw, 4.2rem);
+
+  /* ---- spacing ---- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
+  --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px;
+
+  /* ---- radius / shadow ---- */
+  --radius-sm:8px; --radius-md:14px; --radius-lg:22px; --radius-pill:999px;
+  --shadow-panel: 0 20px 60px -20px rgba(2,10,20,0.65);
+  --shadow-soft: 0 8px 24px -10px rgba(2,10,20,0.5);
+
+  /* ---- motion ---- */
+  --ease-voyage: cubic-bezier(.4,0,.2,1);
+  --dur-fast:160ms;
+  --dur-med:420ms;
+  --dur-slow:1200ms;
+  --dur-xslow:6000ms;
+  --dur-ambient:40000ms;
+}
+
+@media (prefers-color-scheme: light){
+  /* Life Ocean is intentionally a dusk/night palette regardless of OS theme —
+     the ocean-at-night feeling is the product's identity, not a dark-mode toggle. */
+}

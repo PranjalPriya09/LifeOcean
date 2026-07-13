@@ -1,0 +1,88 @@
+.voyage-shell{
+  position:relative;
+  display:grid;
+  grid-template-columns:300px 1fr 320px;
+  gap:var(--sp-5);
+  padding:var(--sp-5) var(--sp-5) var(--sp-8);
+  max-width:1500px; margin:0 auto;
+  align-items:start;
+}
+@media (max-width:1180px){
+  .voyage-shell{ grid-template-columns:1fr; }
+  .voyage-shell .hud-left, .voyage-shell .hud-right{ order:2; }
+  .voyage-shell .ocean-wrap{ order:1; }
+}
+
+.ocean-wrap{
+  position:relative;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  border:1px solid var(--panel-border);
+  box-shadow:var(--shadow-panel);
+  background:linear-gradient(180deg,#0A2A44 0%, #0E3B57 45%, #124C63 100%);
+  aspect-ratio:4/3;
+}
+.ocean-wrap svg{ width:100%; height:100%; display:block; }
+
+.weather-tag{
+  position:absolute; top:var(--sp-4); left:var(--sp-4);
+  display:flex; align-items:center; gap:var(--sp-2);
+  background:rgba(7,27,46,0.7); border:1px solid var(--panel-border);
+  padding:var(--sp-2) var(--sp-4); border-radius:var(--radius-pill);
+  font-size:var(--text-xs); backdrop-filter:blur(8px);
+}
+.zoom-controls{
+  position:absolute; bottom:var(--sp-4); right:var(--sp-4);
+  display:flex; flex-direction:column; gap:var(--sp-2);
+}
+.zoom-controls button{
+  width:34px; height:34px; border-radius:50%;
+  background:rgba(7,27,46,0.75); border:1px solid var(--panel-border);
+  color:var(--ink-100); cursor:pointer; font-size:16px; line-height:1;
+}
+
+.island-tooltip{
+  position:absolute; pointer-events:none;
+  background:var(--sea-deepest); border:1px solid var(--panel-border);
+  border-radius:var(--radius-sm); padding:var(--sp-2) var(--sp-3);
+  font-size:var(--text-xs); max-width:200px; z-index:20;
+  box-shadow:var(--shadow-soft); opacity:0; transition:opacity var(--dur-fast);
+}
+.island-tooltip.show{ opacity:1; }
+
+.hud-left, .hud-right{ display:flex; flex-direction:column; gap:var(--sp-5); position:sticky; top:88px; }
+
+.resource-row{ display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-3); }
+.resource-row .icon{ width:20px; text-align:center; }
+.resource-row .meter{ flex:1; }
+.resource-row .label{ width:64px; font-size:var(--text-xs); color:var(--ink-70); }
+.resource-row .value{ width:36px; text-align:right; font-family:var(--font-mono); font-size:var(--text-xs); color:var(--ink-45); }
+
+.insight-line{
+  display:flex; gap:var(--sp-3); align-items:flex-start;
+  padding:var(--sp-3) 0; border-bottom:1px solid var(--line-soft);
+}
+.insight-line:last-child{ border-bottom:none; }
+.insight-line .bullet{ color:var(--sea-glow); font-family:var(--font-mono); font-size:var(--text-xs); margin-top:3px; }
+
+.boat-badge{
+  display:flex; align-items:center; gap:var(--sp-3);
+}
+.boat-badge img, .boat-badge svg{ width:40px; height:40px; }
+
+/* island marker pulse for "hidden opportunity" islands */
+@keyframes pulse-glow{
+  0%,100%{ opacity:0.55; r:16; }
+  50%{ opacity:0.9; r:20; }
+}
+.pulse{ animation:pulse-glow 2.6s ease-in-out infinite; }
+
+@keyframes bob{
+  0%,100%{ transform:translateY(0px); }
+  50%{ transform:translateY(-4px); }
+}
+.bob{ animation:bob 3.4s ease-in-out infinite; }
+
+.legend{ display:flex; flex-wrap:wrap; gap:var(--sp-3); }
+.legend .item{ display:flex; align-items:center; gap:var(--sp-1); font-size:var(--text-xs); color:var(--ink-45); }
+.legend .swatch{ width:10px; height:10px; border-radius:50%; }

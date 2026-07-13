@@ -1,0 +1,283 @@
+/**
+ * WORLD.CSS
+ * The "game chrome" layer: full-bleed ocean stage, glass overlays that sit
+ * inside the world instead of beside it, ambient atmosphere (sun, clouds,
+ * birds, particles), and the immersive components introduced in v2
+ * (edit-map mode, hierarchy view, pomodoro timer, boat-orbit progression).
+ */
+
+/* ---------------------------------------------------------------- */
+/* GAME NAV — thin, translucent, corner-anchored, not a website bar  */
+/* ---------------------------------------------------------------- */
+.game-nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:var(--sp-4) var(--sp-5);
+  pointer-events:none; /* only children re-enable */
+}
+.game-nav > *{ pointer-events:auto; }
+.game-nav .brand{
+  display:flex; align-items:center; gap:var(--sp-2);
+  text-decoration:none; color:var(--ink-100);
+  font-family:var(--font-display); font-size:var(--text-md); font-weight:600;
+  background:rgba(7,20,33,0.45); backdrop-filter:blur(10px);
+  border:1px solid var(--panel-border); border-radius:var(--radius-pill);
+  padding:var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-3);
+}
+.game-nav .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--coral); box-shadow:0 0 8px 2px rgba(255,111,81,0.6); }
+.game-nav .pill-links{
+  display:flex; gap:var(--sp-1);
+  background:rgba(7,20,33,0.45); backdrop-filter:blur(10px);
+  border:1px solid var(--panel-border); border-radius:var(--radius-pill);
+  padding:4px;
+}
+.game-nav .pill-links a{
+  display:flex; align-items:center; gap:6px;
+  text-decoration:none; color:var(--ink-70); font-size:var(--text-sm); font-weight:500;
+  padding:var(--sp-2) var(--sp-4); border-radius:var(--radius-pill);
+  transition:background var(--dur-fast), color var(--dur-fast);
+}
+.game-nav .pill-links a:hover{ color:var(--ink-100); background:rgba(255,255,255,0.06); }
+.game-nav .pill-links a[aria-current="page"]{ background:var(--coral); color:var(--sea-deepest); font-weight:700; }
+@media (max-width:680px){
+  .game-nav .pill-links a .label{ display:none; }
+  .game-nav .brand .label{ display:none; }
+}
+
+/* ---------------------------------------------------------------- */
+/* WORLD STAGE — the ocean occupies the full viewport                */
+/* ---------------------------------------------------------------- */
+.world-stage{
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  overflow:hidden;
+  background:
+    radial-gradient(60% 40% at 78% 18%, rgba(255,190,120,0.55), rgba(255,190,120,0) 60%),
+    linear-gradient(180deg, var(--dusk-violet) 0%, var(--horizon-gold) 32%, var(--sea-mid) 46%, var(--sea-deep) 78%, var(--sea-deepest) 100%);
+}
+.world-stage.night{
+  background:
+    radial-gradient(50% 30% at 82% 10%, rgba(200,220,255,0.25), rgba(200,220,255,0) 60%),
+    linear-gradient(180deg, var(--night-indigo) 0%, var(--sea-deep) 40%, var(--sea-mid) 60%, var(--sea-deepest) 100%);
+}
+
+.world-svg-host{
+  position:absolute; inset:0; width:100%; height:100%;
+}
+.world-svg-host svg{ width:100%; height:100%; display:block; }
+
+/* slow ambient drift so the whole world never feels static */
+@keyframes world-drift{
+  0%{ transform:scale(1.02) translate(0,0); }
+  50%{ transform:scale(1.045) translate(-0.6%, -0.4%); }
+  100%{ transform:scale(1.02) translate(0,0); }
+}
+.world-drift{ animation:world-drift var(--dur-ambient) ease-in-out infinite; transform-origin:50% 55%; }
+
+/* parallax cloud layer */
+.cloud-layer{ position:absolute; inset:0; pointer-events:none; z-index:2; }
+.cloud{
+  position:absolute; opacity:0.55; filter:blur(0.5px);
+  background:radial-gradient(ellipse at 30% 40%, rgba(255,255,255,0.9), rgba(255,255,255,0) 70%),
+             radial-gradient(ellipse at 60% 50%, rgba(255,255,255,0.75), rgba(255,255,255,0) 70%);
+  border-radius:50%;
+}
+@keyframes drift-right{ from{ transform:translateX(-10vw);} to{ transform:translateX(110vw);} }
+.cloud-a{ width:220px; height:70px; top:8%; animation:drift-right 90s linear infinite; }
+.cloud-b{ width:160px; height:50px; top:16%; animation:drift-right 130s linear infinite; animation-delay:-40s; opacity:0.35; }
+.cloud-c{ width:280px; height:90px; top:5%; animation:drift-right 170s linear infinite; animation-delay:-90s; opacity:0.45; }
+
+/* birds */
+.bird-layer{ position:absolute; inset:0; pointer-events:none; z-index:3; }
+.bird{
+  position:absolute; width:18px; height:8px; opacity:0.6;
+  animation:drift-right 38s linear infinite;
+}
+.bird svg{ width:100%; height:100%; }
+.bird.b2{ animation-duration:52s; animation-delay:-12s; top:22%; }
+.bird.b3{ animation-duration:44s; animation-delay:-26s; top:14%; }
+
+/* foam / particle shimmer */
+.particle-layer{ position:absolute; inset:0; pointer-events:none; z-index:4; }
+@keyframes rise-fade{
+  0%{ transform:translateY(0); opacity:0; }
+  10%{ opacity:0.7; }
+  100%{ transform:translateY(-40px); opacity:0; }
+}
+.particle{
+  position:absolute; width:3px; height:3px; border-radius:50%;
+  background:var(--sea-foam); animation:rise-fade 7s ease-in infinite;
+}
+
+/* ---------------------------------------------------------------- */
+/* OVERLAY HUD — floating glass panels docked to the world, not a    */
+/* sidebar grid                                                      */
+/* ---------------------------------------------------------------- */
+.hud{
+  position:absolute; z-index:30;
+  background:rgba(7,22,37,0.5);
+  border:1px solid var(--panel-border);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-panel);
+  padding:var(--sp-4) var(--sp-5);
+  transition:transform var(--dur-med) var(--ease-voyage), opacity var(--dur-med);
+}
+.hud-collapsed{ opacity:0.001; pointer-events:none; transform:translateY(-6px); }
+
+.hud-vessel{ top:88px; left:var(--sp-5); width:236px; }
+.hud-conditions{ top:88px; right:var(--sp-5); width:250px; }
+.hud-trajectory{ left:50%; bottom:var(--sp-5); transform:translateX(-50%); width:min(560px, 92vw); text-align:center; }
+.hud-insights{ right:var(--sp-5); bottom:var(--sp-5); width:290px; max-height:44vh; overflow:auto; }
+.hud-viewtoggle{ top:88px; left:50%; transform:translateX(-50%); padding:4px; display:flex; gap:2px; }
+.hud-editbar{ top:var(--sp-5); left:50%; transform:translateX(-50%); display:flex; gap:var(--sp-3); align-items:center; }
+
+@media (max-width:1000px){
+  .hud-vessel{ width:min(200px, 42vw); padding:var(--sp-3) var(--sp-4); }
+  .hud-conditions{ width:min(210px, 42vw); padding:var(--sp-3) var(--sp-4); }
+  .hud-insights{ display:none; } /* revealed via toggle button on small screens */
+  .hud-insights.hud-mobile-open{ display:block; left:var(--sp-4); right:var(--sp-4); width:auto; bottom:80px; }
+}
+
+.hud-toggle-btn{
+  position:absolute; z-index:31; width:38px; height:38px; border-radius:50%;
+  background:rgba(7,22,37,0.6); border:1px solid var(--panel-border); color:var(--ink-100);
+  display:none; align-items:center; justify-content:center; cursor:pointer; font-size:16px;
+}
+@media (max-width:1000px){
+  .hud-toggle-btn{ display:flex; }
+  .hud-toggle-btn.insights-toggle{ bottom:var(--sp-5); right:var(--sp-5); }
+}
+
+.view-tab{
+  border:0; background:transparent; color:var(--ink-70);
+  font-size:var(--text-xs); font-weight:600; padding:var(--sp-2) var(--sp-4);
+  border-radius:var(--radius-pill); cursor:pointer;
+}
+.view-tab[aria-selected="true"]{ background:var(--coral); color:var(--sea-deepest); }
+.view-tab:disabled{ opacity:0.35; cursor:not-allowed; }
+
+/* ---------------------------------------------------------------- */
+/* GAME HUD v3 — minimal glass chips anchored to screen corners,     */
+/* for the full 3D ocean. Deliberately smaller/lighter than the old  */
+/* .hud panels: a game HUD reads at a glance, it doesn't ask you to  */
+/* read paragraphs.                                                  */
+/* ---------------------------------------------------------------- */
+#world-canvas{ position:fixed; inset:0; width:100%; height:100%; display:block; z-index:0; touch-action:none; }
+
+.glass-chip{
+  background:rgba(6,18,30,0.42);
+  border:1px solid rgba(223,243,240,0.16);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-radius:var(--radius-lg);
+  box-shadow:0 12px 30px -14px rgba(2,10,20,0.6);
+  padding:var(--sp-2) var(--sp-4);
+  color:var(--ink-100);
+  pointer-events:auto;
+}
+
+.hud-zone{ position:fixed; z-index:20; display:flex; flex-direction:column; gap:var(--sp-2); pointer-events:none; }
+.hud-zone.tl{ top:var(--sp-4); left:var(--sp-4); align-items:flex-start; }
+.hud-zone.tc{ top:var(--sp-4); left:50%; transform:translateX(-50%); align-items:center; }
+.hud-zone.tr{ top:var(--sp-4); right:var(--sp-4); align-items:flex-end; }
+.hud-zone.bl{ bottom:var(--sp-4); left:var(--sp-4); align-items:flex-start; }
+.hud-zone.br{ bottom:var(--sp-4); right:var(--sp-4); align-items:flex-end; }
+
+.hud-minimap{ width:104px; height:104px; border-radius:50%; overflow:hidden; padding:0; }
+.hud-minimap canvas{ width:100%; height:100%; display:block; }
+
+.hud-voyage{ text-align:center; min-width:200px; }
+.hud-voyage .voyage-title{ font-family:var(--font-display); font-size:var(--text-sm); font-weight:600; }
+.hud-voyage .voyage-sub{ font-size:var(--text-xs); color:var(--ink-45); }
+.hud-clock{ font-family:var(--font-mono); font-size:var(--text-xs); color:var(--ink-45); }
+
+.hud-stat-row{ display:flex; align-items:center; gap:var(--sp-3); font-size:var(--text-xs); }
+.hud-stat-row .stat{ display:flex; align-items:center; gap:4px; white-space:nowrap; }
+.hud-stat-row .stat .icon{ font-size:14px; }
+.hud-health-bar{ width:64px; height:5px; border-radius:3px; background:var(--ink-20); overflow:hidden; }
+.hud-health-bar > span{ display:block; height:100%; background:var(--status-good); }
+
+.hud-compass{ width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; padding:0; }
+.hud-compass .needle{ width:2px; height:22px; background:var(--coral); transform-origin:50% 100%; position:relative; }
+.hud-compass .needle::after{ content:"N"; position:absolute; top:-14px; left:50%; transform:translateX(-50%); font-size:9px; font-family:var(--font-mono); color:var(--ink-70); }
+
+.hud-focus{ max-width:250px; text-align:right; }
+.hud-focus .insight-text{ font-size:var(--text-xs); color:var(--ink-70); margin:2px 0 var(--sp-2); }
+
+.view-tab-mini{
+  background:rgba(6,18,30,0.5); color:var(--ink-70);
+  font-size:11px; font-weight:600; padding:6px 12px; border-radius:var(--radius-pill);
+  border:1px solid rgba(223,243,240,0.14); cursor:pointer; backdrop-filter:blur(10px);
+}
+.view-tab-mini[aria-selected="true"]{ background:var(--coral); color:var(--sea-deepest); border-color:transparent; }
+
+@media (max-width:760px){
+  .hud-voyage{ min-width:150px; }
+  .hud-focus{ display:none; }
+}
+
+/* ---------------------------------------------------------------- */
+/* EDIT MAP MODE                                                     */
+/* ---------------------------------------------------------------- */
+#world-canvas.edit-mode{ cursor:grab; }
+#world-canvas.edit-mode:active{ cursor:grabbing; }
+.edit-badge{
+  position:fixed; top:var(--sp-5); right:var(--sp-5); z-index:60;
+  background:var(--coral); color:var(--sea-deepest); font-weight:700; font-size:var(--text-xs);
+  padding:var(--sp-2) var(--sp-4); border-radius:var(--radius-pill);
+}
+
+/* ---------------------------------------------------------------- */
+/* POMODORO / FOCUS SESSION                                          */
+/* ---------------------------------------------------------------- */
+.focus-stage{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:var(--sp-6); text-align:center; padding:var(--sp-8) var(--sp-5);
+}
+.timer-ring{ position:relative; width:min(320px, 70vw); height:min(320px, 70vw); }
+.timer-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+.timer-ring .track{ fill:none; stroke:var(--ink-20); stroke-width:6; }
+.timer-ring .progress{ fill:none; stroke:var(--coral); stroke-width:6; stroke-linecap:round; transition:stroke-dashoffset 1s linear; }
+.timer-readout{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.timer-readout .time{ font-family:var(--font-mono); font-size:var(--text-xxl); font-weight:500; }
+.timer-readout .activity{ font-size:var(--text-sm); color:var(--ink-70); max-width:220px; }
+.duration-chip-group{ display:flex; gap:var(--sp-2); justify-content:center; flex-wrap:wrap; }
+
+/* ---------------------------------------------------------------- */
+/* HIERARCHY VIEW connectors reuse island markers via SVG lines      */
+/* ---------------------------------------------------------------- */
+.hierarchy-row-label{ font-family:var(--font-mono); fill:var(--ink-45); font-size:11px; letter-spacing:0.08em; }
+
+/* ---------------------------------------------------------------- */
+/* BOAT PROGRESSION — orbit layout                                   */
+/* ---------------------------------------------------------------- */
+.orbit-stage{
+  position:relative;
+  min-height:calc(100vh - 90px);
+  display:flex; align-items:center; justify-content:center;
+}
+.orbit-center{
+  position:relative; width:min(38vw, 420px); height:min(38vw, 420px);
+  min-width:260px; min-height:260px;
+}
+.orbit-center canvas{ width:100%; height:100%; display:block; }
+.orbit-node{
+  position:absolute; width:220px;
+  background:rgba(7,22,37,0.55); border:1px solid var(--panel-border);
+  backdrop-filter:blur(14px); border-radius:var(--radius-lg);
+  padding:var(--sp-4); box-shadow:var(--shadow-panel);
+}
+.orbit-node h4{ margin:0 0 6px; font-size:var(--text-sm); }
+.orbit-node.pos-a{ top:8%; left:4%; }
+.orbit-node.pos-b{ top:8%; right:4%; }
+.orbit-node.pos-c{ bottom:8%; left:4%; }
+.orbit-node.pos-d{ bottom:8%; right:4%; }
+
+@media (max-width:1100px){
+  .orbit-stage{ flex-direction:column; gap:var(--sp-5); padding:var(--sp-6) var(--sp-4); min-height:auto; }
+  .orbit-node{ position:static; width:100%; }
+  .orbit-center{ width:220px; height:220px; margin:0 auto; }
+}

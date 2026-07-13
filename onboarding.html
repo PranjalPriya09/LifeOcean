@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Ocean — Chart your Life Map</title>
+<meta name="description" content="Turn your dreams into islands, and let your real-life actions steer the boat.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/world.css">
+<style>
+  body{
+    background:
+      radial-gradient(60% 40% at 78% 8%, rgba(255,190,120,0.35), rgba(255,190,120,0) 60%),
+      linear-gradient(180deg, var(--dusk-violet) 0%, var(--sea-mid) 30%, var(--sea-deep) 65%, var(--sea-deepest) 100%);
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="game-nav" style="position:sticky; top:0;">
+  <a class="brand" href="map.html"><span class="dot"></span> <span class="label">Life Ocean</span></a>
+</header>
+
+<main id="main">
+
+  <!-- STEP 0: welcome -->
+  <section id="step-welcome" class="container" style="padding-top:var(--sp-9); padding-bottom:var(--sp-9); max-width:760px;">
+    <span class="eyebrow">Before you set sail</span>
+    <h1>You begin alone, in the middle of an endless sea.</h1>
+    <p style="font-size:var(--text-lg); color:var(--ink-70);">
+      Every dream you're chasing becomes an island. Every real thing you do — the work, the workouts,
+      the study sessions — quietly steers your boat toward whichever one you're actually pursuing.
+      You never steer it yourself. That's the point.
+    </p>
+    <div class="row" style="margin-top:var(--sp-6);">
+      <button class="btn btn-primary" id="btn-begin">Chart my Life Map →</button>
+      <button class="btn btn-ghost" id="btn-sample">See a sample map first</button>
+    </div>
+  </section>
+
+  <!-- STEP 1: goal builder -->
+  <section id="step-goals" class="container" hidden style="padding-top:var(--sp-7); padding-bottom:var(--sp-9); max-width:920px;">
+    <span class="eyebrow">Step 1 of 2</span>
+    <h2>What are you working toward?</h2>
+    <p>Add anything — a career move, a skill, a health goal, a bucket-list trip. Add as many as you like; you can always add more later from Settings.</p>
+
+    <form id="goal-form" class="panel" style="margin:var(--sp-6) 0;">
+      <div class="field">
+        <label for="g-title">Dream or goal</label>
+        <input type="text" id="g-title" placeholder="e.g. Get a software engineering internship" required>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <div class="chip-group" id="g-categories" role="radiogroup" aria-label="Category"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="g-depends">Depends on (optional)</label>
+          <select id="g-depends" multiple size="4"></select>
+          <p class="hint">Hold Ctrl/Cmd to select more than one. Islands with dependencies get chained together across the ocean.</p>
+        </div>
+        <div class="field">
+          <label for="g-date">Target date (optional)</label>
+          <input type="date" id="g-date">
+          <div class="field" style="margin-top:var(--sp-4);">
+            <label for="g-notes">Notes (optional)</label>
+            <textarea id="g-notes" placeholder="Why this matters, what success looks like..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-secondary">+ Add this island</button>
+    </form>
+
+    <div id="goal-list" class="stack" aria-live="polite"></div>
+
+    <div class="row-between" style="margin-top:var(--sp-7);">
+      <span class="caption" id="goal-count">0 islands charted</span>
+      <button class="btn btn-primary" id="btn-to-review" disabled>Review my map →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: review + set sail -->
+  <section id="step-review" class="container" hidden style="padding-top:var(--sp-7); padding-bottom:var(--sp-9); max-width:820px;">
+    <span class="eyebrow">Step 2 of 2</span>
+    <h2>Your ocean, before the first wave</h2>
+    <p>Here's how your dreams cluster. This is just a preview — the real map comes alive once you start logging real actions.</p>
+
+    <div id="review-groups" class="stack" style="margin:var(--sp-6) 0;"></div>
+
+    <div class="panel panel-tight row" style="gap:var(--sp-4); align-items:center;">
+      <span style="font-size:28px;">🛶</span>
+      <div>
+        <strong>You begin on a wooden plank.</strong>
+        <p style="margin:0; color:var(--ink-45); font-size:var(--text-sm);">Run focus sessions to earn coins, upgrade your boat, and reach your islands.</p>
+      </div>
+    </div>
+
+    <div class="row-between" style="margin-top:var(--sp-7);">
+      <button class="btn btn-ghost" id="btn-back-goals">← Back to editing</button>
+      <button class="btn btn-primary" id="btn-set-sail">Set sail ⛵</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/utils.js"></script>
+<script src="js/data-service.js"></script>
+<script src="js/goal-model.js"></script>
+<script src="js/island-layout.js"></script>
+<script src="js/onboarding.js"></script>
+</body>
+</html>

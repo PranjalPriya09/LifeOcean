@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Ocean — Ship's Quarters</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/ocean.css">
+<link rel="stylesheet" href="css/world.css">
+<style>
+  body{
+    background:
+      radial-gradient(50% 35% at 50% 0%, rgba(255,190,120,0.16), rgba(255,190,120,0) 60%),
+      linear-gradient(180deg, var(--night-indigo) 0%, var(--sea-deep) 40%, var(--sea-deepest) 100%);
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="game-nav" style="position:sticky; top:0;">
+  <a class="brand" href="map.html"><span class="dot"></span> <span class="label">Life Ocean</span></a>
+  <div class="pill-links">
+    <a href="map.html"><span class="label">Voyage</span> ⛵</a>
+    <a href="journal.html"><span class="label">Focus</span> 🎯</a>
+    <a href="settings.html" aria-current="page"><span class="label">Ship</span> ⚙️</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="orbit-stage" aria-label="Boat progression">
+    <div class="orbit-node pos-a" id="node-progress">
+      <span class="eyebrow">Upgrade path</span>
+      <h4 id="next-tier-label">—</h4>
+      <div class="meter good" style="margin:var(--sp-2) 0;"><span id="tier-progress-bar" style="width:0%"></span></div>
+      <p class="caption" id="next-tier-progress" style="margin:0;"></p>
+    </div>
+
+    <div class="orbit-node pos-b" id="node-stats">
+      <span class="eyebrow">Ship statistics</span>
+      <div id="ship-stats"></div>
+    </div>
+
+    <div class="orbit-center">
+      <canvas id="ship-canvas" aria-label="Rotating 3D model of your current ship" role="img"></canvas>
+    </div>
+
+    <div class="orbit-node pos-c" id="node-resources">
+      <span class="eyebrow">Coins &amp; resources</span>
+      <p class="caption" style="margin:0 0 var(--sp-2);" id="coin-total"></p>
+      <div id="mini-resources"></div>
+    </div>
+
+    <div class="orbit-node pos-d" id="node-achievements">
+      <span class="eyebrow">Achievements</span>
+      <div id="achievements" class="row" style="gap:var(--sp-2);"></div>
+    </div>
+  </section>
+
+  <section class="container" style="max-width:900px; padding-bottom:var(--sp-9);">
+    <div class="row-between" style="margin-bottom:var(--sp-3);">
+      <h2 style="font-size:var(--text-lg); margin:0;">Full upgrade path</h2>
+    </div>
+    <div id="tier-list" class="stack" style="margin-bottom:var(--sp-8);"></div>
+
+    <h2 style="font-size:var(--text-lg);">Your islands</h2>
+    <p>Add, review, or retire goals from your Life Map.</p>
+    <div class="row" style="margin-bottom:var(--sp-8);">
+      <a class="btn btn-secondary" href="onboarding.html">✏️ Edit Life Map</a>
+      <button class="btn btn-ghost" id="btn-rebuild">🌊 Rebuild My Ocean</button>
+    </div>
+
+    <h2 style="font-size:var(--text-lg);">Your data</h2>
+    <p>Life Ocean currently keeps everything in this browser. Export a backup any time, or move it to another device by importing the file there.</p>
+    <div class="row" style="margin-bottom:var(--sp-5);">
+      <button class="btn btn-secondary" id="btn-export">⬇ Export backup (.json)</button>
+      <label class="btn btn-secondary" style="cursor:pointer;">
+        ⬆ Import backup
+        <input type="file" id="import-file" accept="application/json" style="display:none;">
+      </label>
+    </div>
+    <div class="panel panel-tight" style="border-color:rgba(228,87,76,0.35);">
+      <strong style="color:var(--status-danger);">Reset everything</strong>
+      <p class="caption">Deletes all islands, logs, and boat progress from this browser. This can't be undone.</p>
+      <button class="btn btn-danger" id="btn-reset">Reset Life Ocean</button>
+    </div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/data-service.js"></script>
+<script src="js/goal-model.js"></script>
+<script src="js/ship-builder.js"></script>
+<script src="js/ship-3d.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

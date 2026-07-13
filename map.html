@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Ocean — Your Voyage</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/world.css">
+<style>
+  body{ overflow:hidden; background:#0A2A44; }
+  main{ display:contents; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#world-canvas">Skip to your ship</a>
+
+<canvas id="world-canvas" aria-label="Your life ocean — a real-time 3D world" role="img"></canvas>
+
+<main id="main">
+  <header class="game-nav" style="pointer-events:none;">
+    <a class="brand" href="map.html" style="pointer-events:auto;"><span class="dot"></span> <span class="label">Life Ocean</span></a>
+    <div class="pill-links" style="pointer-events:auto;">
+      <a href="map.html" aria-current="page"><span class="label">Voyage</span> ⛵</a>
+      <a href="journal.html"><span class="label">Focus</span> 🎯</a>
+      <a href="settings.html"><span class="label">Ship</span> ⚙️</a>
+    </div>
+  </header>
+
+  <!-- TOP LEFT: mini map -->
+  <div class="hud-zone tl">
+    <div class="glass-chip hud-minimap" title="Nearby islands">
+      <canvas id="minimap-canvas" width="120" height="120"></canvas>
+    </div>
+    <div class="row" style="pointer-events:auto; gap:6px;">
+      <button class="view-tab-mini" id="tab-ocean" aria-selected="true">Ocean</button>
+      <button class="view-tab-mini" id="tab-hierarchy" aria-selected="false">Hierarchy</button>
+    </div>
+  </div>
+
+  <!-- TOP CENTER: time / voyage / destination -->
+  <div class="hud-zone tc">
+    <div class="glass-chip hud-voyage">
+      <div class="hud-clock" id="hud-clock">--:--</div>
+      <div class="voyage-title" id="hud-voyage-title">Charting a course…</div>
+      <div class="voyage-sub" id="hud-voyage-sub"></div>
+    </div>
+  </div>
+
+  <!-- TOP RIGHT: resources / coins / boat health -->
+  <div class="hud-zone tr">
+    <div class="glass-chip">
+      <div class="hud-stat-row">
+        <span class="stat"><span class="icon">🪙</span><span id="hud-coins">0</span></span>
+        <span class="stat"><span class="icon">⛵</span><span id="hud-tier">Wooden Plank</span></span>
+      </div>
+      <div class="hud-stat-row" style="margin-top:6px;">
+        <span class="stat">Health <div class="hud-health-bar"><span id="hud-health-bar" style="width:70%"></span></div></span>
+      </div>
+    </div>
+    <button class="btn btn-secondary btn-sm" id="btn-edit-map" style="pointer-events:auto;">✏️ Edit Map</button>
+  </div>
+
+  <!-- BOTTOM LEFT: compass + weather -->
+  <div class="hud-zone bl">
+    <div class="row" style="align-items:center; gap:var(--sp-3);">
+      <div class="glass-chip hud-compass"><div class="needle" id="compass-needle"></div></div>
+      <div class="glass-chip">
+        <div id="hud-weather" style="font-weight:600; font-size:var(--text-sm);">🌫️ —</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM RIGHT: focus / AI suggestion -->
+  <div class="hud-zone br">
+    <div class="glass-chip hud-focus">
+      <span class="eyebrow" style="margin-bottom:2px;">AI suggestion</span>
+      <p class="insight-text" id="hud-insight">Start a focus session to set the boat moving.</p>
+      <a class="btn btn-primary btn-sm" href="journal.html">Begin focus session ▶</a>
+    </div>
+  </div>
+
+  <!-- edit mode chrome -->
+  <div class="edit-badge" id="edit-badge" hidden>Edit Map Mode — drag islands to reposition</div>
+  <div class="row" id="edit-controls" style="position:fixed; top:calc(var(--sp-5) + 100px); right:var(--sp-5); z-index:31; pointer-events:auto;" hidden>
+    <button class="btn btn-secondary btn-sm" id="btn-save-layout">Save layout</button>
+    <button class="btn btn-ghost btn-sm" id="btn-reset-layout">Reset to AI layout</button>
+    <button class="btn btn-ghost btn-sm" id="btn-exit-edit">Done</button>
+  </div>
+</main>
+
+<!-- island detail modal -->
+<div class="modal-backdrop" id="island-modal-backdrop" hidden>
+  <div class="modal panel" id="island-modal" role="dialog" aria-modal="true" aria-labelledby="island-modal-title">
+    <div class="row-between">
+      <h3 id="island-modal-title">Island</h3>
+      <button class="btn btn-ghost btn-sm" id="island-modal-close" aria-label="Close">✕</button>
+    </div>
+    <div id="island-modal-body"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/data-service.js"></script>
+<script src="js/goal-model.js"></script>
+<script src="js/island-layout.js"></script>
+<script src="js/ai-engine.js"></script>
+<script src="js/ship-builder.js"></script>
+<script src="js/island-builder.js"></script>
+<script src="js/world3d.js"></script>
+<script src="js/map.js"></script>
+</body>
+</html>
